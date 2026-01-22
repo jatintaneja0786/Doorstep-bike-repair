@@ -1,0 +1,119 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bike Repairing Guys - Berlin</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: url('A_photograph_captures_a_bicycle_mechanic_repairing.png') no-repeat center center fixed;
+    background-size: cover;
+  }
+  .container {
+    background: rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:400px;
+  }
+  h1 { text-align:center; margin-bottom:5px; }
+  p { text-align:center; font-size:0.9em; color:#333; }
+  input, select, button {
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+  }
+  button {
+    background:#4CAF50;
+    color:white;
+    border:none;
+    cursor:pointer;
+  }
+  button:hover { background:#45a049; }
+  .prices {
+    background: rgba(249,249,249,0.9);
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .prices h2 { margin:0 0 5px 0; font-size:1.1em; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Bike Repairing Guys</h1>
+  <p style="text-align:center; font-style:italic; color:#333;">🚲 Repair your bike at your doorstep!</p>
+  <p>Berlin (9 AM - 5 PM) · Home & Shop Service</p>
+
+  <!-- Prices Section -->
+  <div class="prices">
+    <h2>Our Services & Prices</h2>
+    <p>🚲 Brake Issue: €50</p>
+    <p>🚲 Flat Tire: €25</p>
+    <p>🚲 Other: Contact us for price</p>
+    <p>Payment after repair. Book online and we will call you shortly!</p>
+  </div>
+
+  <!-- Booking Form -->
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="text" id="phone" placeholder="Phone Number" required>
+  <input type="text" id="address" placeholder="Address" required>
+
+  <select id="service" required>
+    <option value="">Select Repair Type</option>
+    <option>Brake Issue</option>
+    <option>Flat Tire</option>
+    <option>Other</option>
+  </select>
+
+  <input type="date" id="date" required>
+  <button onclick="sendWhatsApp()">Book Appointment</button>
+
+  <p id="confirmation"></p>
+</div>
+
+<script>
+function sendWhatsApp() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+
+  if (!name || !phone || !address || !service || !date) {
+    alert('Please fill all fields');
+    return;
+  }
+
+  // Your WhatsApp number
+  const myNumber = '4917624167635'; 
+
+  // Pre-filled message
+  const message = `New Booking 🚲%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0AService: ${service}%0ADate: ${date}`;
+
+  // Open chat directly with your WhatsApp number
+  window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
+
+  // Confirmation message for customer
+  document.getElementById('confirmation').innerText = '✅ Booking received. We will call you shortly.';
+
+  // Clear form
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('address').value = '';
+  document.getElementById('service').value = '';
+  document.getElementById('date').value = '';
+}
+</script>
+</body>
+</html>
